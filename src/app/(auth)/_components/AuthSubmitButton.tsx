@@ -1,14 +1,13 @@
 import { Button } from "@/src/components/ui/button";
 import { Field } from "@/src/components/ui/field";
 
-type AuthSubmitButtonProps = {
-  children: React.ReactNode;
-};
-
-export function AuthSubmitButton({ children }: AuthSubmitButtonProps) {
+export function AuthSubmitButton({
+  children,
+  ...props
+}: React.ComponentProps<typeof Button>) {
   return (
     <Field>
-      <Button type="submit" className="w-full cursor-pointer">
+      <Button type="submit" className="w-full cursor-pointer" {...props}>
         {children}
       </Button>
     </Field>

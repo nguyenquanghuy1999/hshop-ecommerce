@@ -1,13 +1,13 @@
+import { cn } from "@/src/lib/utils";
 import Link from "next/link";
 import { Suspense } from "react";
-import { IconUser } from "../icons/IconUser";
+import { IoSearchOutline } from "react-icons/io5";
 import Cart from "./Cart";
 import Hotline from "./Hotline";
 import Menu from "./Menu";
 import Nav from "./Nav";
 import { Search } from "./Search";
-import { IoSearchOutline } from "react-icons/io5";
-import { cn } from "@/src/lib/utils";
+import { Account } from "./Account";
 
 type HeaderProps = {
   variant?: "full" | "auth";
@@ -58,18 +58,7 @@ function Header({ variant = "full" }: HeaderProps) {
               <Search />
             </Suspense>
             <Hotline />
-            <div className="hidden items-center justify-center md:flex">
-              <IconUser className="fill-primary size-7.5 lg:size-8.75" />
-              <div className="ml-1.5 hidden flex-col lg:flex">
-                <span className="text-sm">Tài khoản</span>
-                <Link href={"/login"}>
-                  <span className="text-primary text-sm font-bold hover:cursor-pointer">
-                    Đăng nhập
-                  </span>
-                </Link>
-              </div>
-            </div>
-
+            <Account />
             <Cart />
           </>
         ) : (

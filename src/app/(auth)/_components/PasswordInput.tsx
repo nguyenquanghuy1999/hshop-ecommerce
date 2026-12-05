@@ -1,33 +1,28 @@
 "use client";
 
-import { useState } from "react";
+import { FieldLabel } from "@/src/components/ui/field";
 import { Input } from "@/src/components/ui/input";
-import { Field, FieldLabel } from "@/src/components/ui/field";
+import Link from "next/link";
+import { useState } from "react";
 import { FaEyeSlash } from "react-icons/fa";
 import { IoEyeSharp } from "react-icons/io5";
-import Link from "next/link";
 
-interface PasswordInputProps {
-  id: string;
+type PasswordInputProps = {
   label: string;
   forgotPassword?: boolean;
-  required?: boolean;
-  placeholder?: string
-}
+};
 
 export default function PasswordInput({
-  id,
   label,
   forgotPassword = false,
-  placeholder,
-  required = true,
-}: PasswordInputProps) {
+  ...props
+}: PasswordInputProps & React.ComponentProps<typeof Input>) {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
   return (
-    <Field>
+    <>
       <div className="flex items-center">
-        <FieldLabel htmlFor={id}>{label}</FieldLabel>
+        <FieldLabel htmlFor={props.id}>{label}</FieldLabel>
         {forgotPassword && (
           <Link
             href="#"
@@ -39,12 +34,9 @@ export default function PasswordInput({
       </div>
       <div className="focus-within:border-ring focus-within:ring-ring/50 flex items-center rounded-lg border focus-within:ring-3">
         <Input
-          id={id}
-          name={id}
-          placeholder={placeholder}
           type={isPasswordVisible ? "text" : "password"}
-          required={required}
           className="border-none focus-visible:border-none focus-visible:ring-transparent"
+          {...props}
         />
         <button
           type="button"
@@ -55,6 +47,6 @@ export default function PasswordInput({
           {isPasswordVisible ? <IoEyeSharp /> : <FaEyeSlash />}
         </button>
       </div>
-    </Field>
+    </>
   );
 }

@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { cookies } from "next/headers";
+import { AuthProvider, type CachedUser } from "@/src/contexts/AuthContext";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -39,10 +41,25 @@ export const viewport: Viewport = {
   themeColor: "white",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const cookieStore = await cookies();
+
+  let initialUser: CachedUser | null = null;
+
+  try {
+    const cookie = cookieStore.get("account_cache")?.value;
+    if (cookie) {
+      initialUser = JSON.parse(decodeURIComponent(cookie));
+    }
+  } catch {
+    initialUser = null;
+  }
+
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <AuthProvider initialUser={initialUser}>{children}</AuthProvider>
+      </body>
     </html>
   );
 }

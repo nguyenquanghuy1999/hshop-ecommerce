@@ -50,7 +50,7 @@ export function LoginForm({
     try {
       await signInWithEmailAndPassword(auth, data.email, data.pass);
       setSuccessMessage("Đăng nhập thành công");
-      setTimeout(() => router.push("/"), 1000);
+      setTimeout(() => router.push("/"), 500);
     } catch (error) {
       if (error instanceof FirebaseError) {
         switch (error.code) {

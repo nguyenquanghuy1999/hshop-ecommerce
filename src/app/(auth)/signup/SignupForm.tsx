@@ -57,7 +57,7 @@ export default function SignupForm() {
     try {
       await createUserWithEmailAndPassword(auth, data.email, data.pass);
       setSuccessMessage("Đăng ký thành công");
-      setTimeout(() => router.push("/"), 1000);
+      setTimeout(() => router.back(), 500);
     } catch (error) {
       if (error instanceof FirebaseError) {
         switch (error.code) {

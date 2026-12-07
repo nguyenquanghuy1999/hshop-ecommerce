@@ -132,7 +132,11 @@ export function LoginForm({
             <Field>
               <FieldDescription className="text-center">
                 Bạn chưa có tài khoản?{" "}
-                <Link href="/signup" className="text-primary no-underline!">
+                <Link
+                  href="/signup"
+                  replace
+                  className="text-primary no-underline!"
+                >
                   Đăng ký ngay
                 </Link>
               </FieldDescription>

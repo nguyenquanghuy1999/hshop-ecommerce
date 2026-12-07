@@ -3,6 +3,7 @@ import { useCartStore } from "@/src/stores/useCartStore";
 import Link from "next/link";
 import { IconCart } from "../icons/IconCart";
 import { cn } from "@/src/lib/utils";
+import { useAuth } from "@/src/hooks/useAuth";
 
 export default function Cart() {
   const items = useCartStore((state) => state.items);
@@ -13,8 +14,10 @@ export default function Cart() {
 
   const rightOffset = totalLength >= 4 ? -totalLength * 5 : -12;
 
+  const { user } = useAuth();
+
   return (
-    <Link href="/cart">
+    <Link href={user ? "/cart" : "/login"}>
       <div
         className={cn(
           "relative pl-1.5 hover:cursor-pointer",

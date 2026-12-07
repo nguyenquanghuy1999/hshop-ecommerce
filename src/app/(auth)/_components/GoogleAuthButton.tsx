@@ -9,7 +9,7 @@ export function GoogleAuthButton({ title }: { title: string }) {
 
   const handleClick = async () => {
     await signInWithPopup(auth, new GoogleAuthProvider());
-    router.push("/");
+    router.back();
   };
 
   return (

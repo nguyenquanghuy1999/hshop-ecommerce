@@ -1,21 +1,27 @@
 "use client";
 import { Button } from "@/src/components/ui/button";
 import { toast } from "@/src/components/ui/toast";
+import { useAuth } from "@/src/hooks/useAuth";
 import { useCartStore } from "@/src/stores/useCartStore";
 import { Product } from "@/src/types";
 import Image from "next/image";
-import Price from "../../../../../components/shared/Price";
-import QuantitySelector from "../../../_components/QuantitySelector";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import Price from "../../../../../components/shared/Price";
+import QuantitySelector from "../../../_components/QuantitySelector";
 
 export default function ProductInfo({ product }: { product: Product }) {
   const addItem = useCartStore((state) => state.addItem);
   const route = useRouter();
+  const { user } = useAuth();
 
   const [quantity, setQuantity] = useState(1);
 
   const handleAddToCart = () => {
+    if (!user) {
+      route.push("/login");
+      return;
+    }
     addItem(product, quantity);
     toast.add({
       type: "success",
@@ -25,6 +31,10 @@ export default function ProductInfo({ product }: { product: Product }) {
   };
 
   const handleBuyNow = () => {
+    if (!user) {
+      route.push("/login");
+      return;
+    }
     addItem(product, quantity);
     route.push("/cart");
   };

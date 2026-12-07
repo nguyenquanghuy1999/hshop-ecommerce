@@ -9,15 +9,21 @@ import { TiArrowBackOutline } from "react-icons/ti";
 import Price from "../../../components/shared/Price";
 import QuantitySelector from "../_components/QuantitySelector";
 import { useEffect, useState } from "react";
+import { useAuth } from "@/src/hooks/useAuth";
 
 export default function CartPageWrapper() {
   const items = useCartStore((state) => state.items);
   const removeItem = useCartStore((state) => state.removeItem);
   const updateQuantity = useCartStore((state) => state.updateQuantity);
-
   const route = useRouter();
 
   const [hasHydrated, setHasHydrated] = useState(false);
+
+  const { user } = useAuth();
+
+  if (!user) {
+    route.push("/login");
+  }
 
   useEffect(() => {
     setHasHydrated(useCartStore.persist.hasHydrated());
